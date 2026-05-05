@@ -1,0 +1,17 @@
+services:
+  command-only:
+    image: alpine:3.20
+    command: ["echo", "hello"]
+
+  entrypoint-only:
+    image: alpine:3.20
+    entrypoint: ["/bin/sh", "-c"]
+
+  both:
+    image: alpine:3.20
+    entrypoint: ["/usr/local/bin/runner"]
+    command: ["--config", "/etc/runner.yml"]
+
+  string-form:
+    image: alpine:3.20
+    command: echo single-string-command

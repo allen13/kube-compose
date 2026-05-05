@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shell
+  labels:
+    app: shell
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shell
+  template:
+    metadata:
+      labels:
+        app: shell
+    spec:
+      containers:
+        - name: shell
+          image: alpine:3.20
+          workingDir: /workspace
+          tty: true
+          stdin: true
+      restartPolicy: Always
+      hostname: shell-host
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000

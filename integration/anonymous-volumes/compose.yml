@@ -1,0 +1,6 @@
+services:
+  worker:
+    image: example/worker:latest
+    volumes:
+      - /tmp/scratch
+      - /var/cache

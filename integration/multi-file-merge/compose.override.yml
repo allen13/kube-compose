@@ -1,0 +1,15 @@
+services:
+  web:
+    image: nginx:1.27.3
+    ports:
+      - "8080:80"
+    environment:
+      FEATURE_X: "1"
+      DEBUG: "true"
+    command: ["nginx", "-c", "/etc/nginx.conf"]
+    labels:
+      env: prod
+  sidecar:
+    image: example/sidecar:latest
+    ports:
+      - "9000"

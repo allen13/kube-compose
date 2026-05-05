@@ -1,0 +1,8 @@
+services:
+  shell:
+    image: alpine:3.20
+    tty: true
+    stdin_open: true
+    working_dir: /workspace
+    user: "1000:1000"
+    hostname: shell-host

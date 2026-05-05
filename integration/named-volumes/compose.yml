@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - shared:/srv/shared:ro
+
+  cache:
+    image: redis:7
+    volumes:
+      - shared:/srv/shared
+
+volumes:
+  dbdata:
+  shared:

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: list-form
+  labels:
+    app: list-form
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: list-form
+  template:
+    metadata:
+      labels:
+        app: list-form
+    spec:
+      containers:
+        - name: list-form
+          image: alpine:3.20
+          env:
+            - name: BAR
+              value: bar-value
+            - name: FOO
+              value: foo-value
+            - name: PASSTHROUGH
+              value: ""
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: map-form
+  labels:
+    app: map-form
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: map-form
+  template:
+    metadata:
+      labels:
+        app: map-form
+    spec:
+      containers:
+        - name: map-form
+          image: alpine:3.20
+          env:
+            - name: BAR
+              value: bar-value
+            - name: FOO
+              value: foo-value
+            - name: NUMERIC
+              value: "42"
+      restartPolicy: Always

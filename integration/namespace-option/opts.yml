@@ -1,0 +1,2 @@
+namespace: prod-apps
+storage: 5Gi

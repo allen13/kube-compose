@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: both
+  labels:
+    app: both
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: both
+  template:
+    metadata:
+      labels:
+        app: both
+    spec:
+      containers:
+        - name: both
+          image: alpine:3.20
+          command:
+            - /usr/local/bin/runner
+          args:
+            - --config
+            - /etc/runner.yml
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: command-only
+  labels:
+    app: command-only
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: command-only
+  template:
+    metadata:
+      labels:
+        app: command-only
+    spec:
+      containers:
+        - name: command-only
+          image: alpine:3.20
+          args:
+            - echo
+            - hello
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: entrypoint-only
+  labels:
+    app: entrypoint-only
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: entrypoint-only
+  template:
+    metadata:
+      labels:
+        app: entrypoint-only
+    spec:
+      containers:
+        - name: entrypoint-only
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: string-form
+  labels:
+    app: string-form
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: string-form
+  template:
+    metadata:
+      labels:
+        app: string-form
+    spec:
+      containers:
+        - name: string-form
+          image: alpine:3.20
+          args:
+            - echo single-string-command
+      restartPolicy: Always

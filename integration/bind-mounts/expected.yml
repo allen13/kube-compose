@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  labels:
+    app: proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: proxy
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      containers:
+        - name: proxy
+          image: nginx:1.27
+          volumeMounts:
+            - name: proxy-host-0
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+            - name: proxy-host-1
+              mountPath: /var/log/nginx
+      volumes:
+        - name: proxy-host-0
+          hostPath:
+            path: /etc/nginx/conf.d
+        - name: proxy-host-1
+          hostPath:
+            path: /var/log/nginx
+      restartPolicy: Always

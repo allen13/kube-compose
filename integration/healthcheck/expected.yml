@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cmd-form
+  labels:
+    app: cmd-form
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cmd-form
+  template:
+    metadata:
+      labels:
+        app: cmd-form
+    spec:
+      containers:
+        - name: cmd-form
+          image: nginx:1.27
+          livenessProbe:
+            exec:
+              command:
+                - curl
+                - -f
+                - http://localhost/healthz
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command:
+                - curl
+                - -f
+                - http://localhost/healthz
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cmd-shell-form
+  labels:
+    app: cmd-shell-form
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cmd-shell-form
+  template:
+    metadata:
+      labels:
+        app: cmd-shell-form
+    spec:
+      containers:
+        - name: cmd-shell-form
+          image: postgres:16
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U postgres || exit 1
+            periodSeconds: 60
+            timeoutSeconds: 10
+            failureThreshold: 5
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U postgres || exit 1
+            periodSeconds: 60
+            timeoutSeconds: 10
+            failureThreshold: 5
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: disabled
+  labels:
+    app: disabled
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: disabled
+  template:
+    metadata:
+      labels:
+        app: disabled
+    spec:
+      containers:
+        - name: disabled
+          image: alpine:3.20
+      restartPolicy: Always

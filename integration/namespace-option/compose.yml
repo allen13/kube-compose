@@ -1,0 +1,10 @@
+services:
+  app:
+    image: example/app:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - data:/var/data
+
+volumes:
+  data:

@@ -1,0 +1,3 @@
+ingress: true
+ingress_host_suffix: example.local
+ingress_class: nginx

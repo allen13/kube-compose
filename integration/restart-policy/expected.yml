@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: always-default
+  labels:
+    app: always-default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: always-default
+  template:
+    metadata:
+      labels:
+        app: always-default
+    spec:
+      containers:
+        - name: always-default
+          image: alpine:3.20
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: no-restart
+  labels:
+    app: no-restart
+  annotations:
+    compose.kube/restart: "no"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: no-restart
+  template:
+    metadata:
+      labels:
+        app: no-restart
+    spec:
+      containers:
+        - name: no-restart
+          image: alpine:3.20
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: on-failure
+  labels:
+    app: on-failure
+  annotations:
+    compose.kube/restart: on-failure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: on-failure
+  template:
+    metadata:
+      labels:
+        app: on-failure
+    spec:
+      containers:
+        - name: on-failure
+          image: alpine:3.20
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unless-stopped
+  labels:
+    app: unless-stopped
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unless-stopped
+  template:
+    metadata:
+      labels:
+        app: unless-stopped
+    spec:
+      containers:
+        - name: unless-stopped
+          image: alpine:3.20
+      restartPolicy: Always

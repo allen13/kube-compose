@@ -1,0 +1,13 @@
+services:
+  proxy:
+    image: nginx:1.27
+    configs:
+      - nginx_conf
+      - source: tls_settings
+        target: /etc/nginx/tls.conf
+
+configs:
+  nginx_conf:
+    file: ./nginx.conf
+  tls_settings:
+    file: ./tls.conf

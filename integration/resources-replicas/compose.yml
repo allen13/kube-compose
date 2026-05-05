@@ -1,0 +1,16 @@
+services:
+  api:
+    image: example/api:latest
+    deploy:
+      replicas: 4
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1g
+        reservations:
+          cpus: "0.5"
+          memory: 256m
+
+  worker:
+    image: example/worker:latest
+    replicas: 2

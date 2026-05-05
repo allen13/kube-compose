@@ -1,0 +1,6 @@
+services:
+  proxy:
+    image: nginx:1.27
+    volumes:
+      - /etc/nginx/conf.d:/etc/nginx/conf.d:ro
+      - /var/log/nginx:/var/log/nginx

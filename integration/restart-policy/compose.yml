@@ -1,0 +1,16 @@
+services:
+  always-default:
+    image: alpine:3.20
+    restart: always
+
+  unless-stopped:
+    image: alpine:3.20
+    restart: unless-stopped
+
+  on-failure:
+    image: alpine:3.20
+    restart: on-failure
+
+  no-restart:
+    image: alpine:3.20
+    restart: "no"

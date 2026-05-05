@@ -1,0 +1,14 @@
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+
+  api:
+    image: example/api:latest
+    ports:
+      - "9000:9000"
+
+  internal:
+    image: example/internal:latest
+    # No ports — should not get an Ingress.

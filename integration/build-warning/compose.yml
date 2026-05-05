@@ -1,0 +1,9 @@
+services:
+  built:
+    image: registry.example.com/built:v1
+    build:
+      context: ./
+      dockerfile: Dockerfile
+
+  prebuilt:
+    image: nginx:1.27

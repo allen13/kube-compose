@@ -1,0 +1,11 @@
+services:
+  app:
+    image: example/app:latest
+    ports:
+      - "80"                # container only
+      - "8080:80"           # host:container
+      - "8443:443/tcp"      # explicit protocol
+      - "5353:53/udp"       # udp
+      - target: 9000        # long form
+        published: 9090
+        protocol: tcp

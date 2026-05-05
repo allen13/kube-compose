@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  labels:
+    app: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+        - name: app
+          image: example/app:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 443
+              protocol: TCP
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 9000
+              protocol: TCP
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  labels:
+    app: app
+spec:
+  type: ClusterIP
+  selector:
+    app: app
+  ports:
+    - name: port-0
+      port: 80
+      targetPort: 80
+      protocol: TCP
+    - name: port-1
+      port: 8080
+      targetPort: 80
+      protocol: TCP
+    - name: port-2
+      port: 8443
+      targetPort: 443
+      protocol: TCP
+    - name: port-3
+      port: 5353
+      targetPort: 53
+      protocol: UDP
+    - name: port-4
+      port: 9090
+      targetPort: 9000
+      protocol: TCP

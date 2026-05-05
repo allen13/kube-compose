@@ -1,0 +1,3 @@
+/kube-compose
+*.test
+*.out

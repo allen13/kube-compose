@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: built
+  labels:
+    app: built
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: built
+  template:
+    metadata:
+      labels:
+        app: built
+    spec:
+      containers:
+        - name: built
+          image: registry.example.com/built:v1
+      restartPolicy: Always
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prebuilt
+  labels:
+    app: prebuilt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prebuilt
+  template:
+    metadata:
+      labels:
+        app: prebuilt
+    spec:
+      containers:
+        - name: prebuilt
+          image: nginx:1.27
+      restartPolicy: Always

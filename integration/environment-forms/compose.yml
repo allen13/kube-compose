@@ -1,0 +1,14 @@
+services:
+  list-form:
+    image: alpine:3.20
+    environment:
+      - FOO=foo-value
+      - BAR=bar-value
+      - PASSTHROUGH
+
+  map-form:
+    image: alpine:3.20
+    environment:
+      FOO: foo-value
+      BAR: bar-value
+      NUMERIC: "42"

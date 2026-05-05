@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sidecar
+  labels:
+    app: sidecar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sidecar
+  template:
+    metadata:
+      labels:
+        app: sidecar
+    spec:
+      containers:
+        - name: sidecar
+          image: example/sidecar:latest
+          ports:
+            - containerPort: 9000
+              protocol: TCP
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sidecar
+  labels:
+    app: sidecar
+spec:
+  type: ClusterIP
+  selector:
+    app: sidecar
+  ports:
+    - name: port-0
+      port: 9000
+      targetPort: 9000
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+    env: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        env: prod
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27.3
+          args:
+            - nginx
+            - -c
+            - /etc/nginx.conf
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: DEBUG
+              value: "true"
+            - name: FEATURE_X
+              value: "1"
+            - name: LOG_LEVEL
+              value: info
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  labels:
+    app: web
+    env: prod
+spec:
+  type: ClusterIP
+  selector:
+    app: web
+  ports:
+    - name: port-0
+      port: 80
+      targetPort: 80
+      protocol: TCP
+    - name: port-1
+      port: 8080
+      targetPort: 80
+      protocol: TCP

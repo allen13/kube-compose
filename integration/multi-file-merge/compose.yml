@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "80"
+    environment:
+      LOG_LEVEL: info
+      FEATURE_X: "0"
+    command: ["nginx", "-g", "daemon off;"]
